@@ -1,1 +1,138 @@
+name: Procesar entrega
 
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'entregas/*.zip'
+  workflow_dispatch:
+    inputs:
+      zip:
+        description: 'Nombre del zip dentro de entregas/ (ej: entrega-001.zip)'
+        required: true
+
+permissions:
+  contents: write
+  packages: read
+
+# Una entrega a la vez, en orden.
+concurrency:
+  group: entregas
+  cancel-in-progress: false
+
+jobs:
+  entrega:
+    name: Validar, compilar y publicar
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Detectar zip nuevo
+        id: det
+        env:
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+          ZIP_MANUAL: ${{ github.event.inputs.zip }}
+        run: python3 .github/scripts/entrega.py detectar
+
+      - name: Validar y aplicar entrega
+        id: ent
+        if: steps.det.outputs.hay == 'true'
+        env:
+          ZIP: ${{ steps.det.outputs.zip }}
+        run: python3 .github/scripts/entrega.py aplicar "$ZIP"
+
+      - name: Preparar Java
+        if: steps.det.outputs.hay == 'true'
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+
+      - name: Compilar parches
+        if: steps.det.outputs.hay == 'true'
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x gradlew
+          ./gradlew :patches:buildAndroid --no-daemon --stacktrace
+
+      - name: Generar lista de parches
+        if: steps.det.outputs.hay == 'true'
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.ent.outputs.version }}
+        run: |
+          ./gradlew generatePatchesList --no-daemon --stacktrace
+          jq --arg v "$VERSION" '.version=$v' patches-list.json > patches-list.tmp
+          mv patches-list.tmp patches-list.json
+
+      - name: Actualizar README (tabla de parches)
+        if: steps.det.outputs.hay == 'true'
+        continue-on-error: true
+        run: |
+          if [ -f scripts/generate_patches_readme.py ]; then
+            python3 scripts/generate_patches_readme.py "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" patches-list.json README.md
+          fi
+
+      - name: Localizar el .mpp
+        if: steps.det.outputs.hay == 'true'
+        id: mpp
+        run: |
+          MPP=$(find patches/build/libs -name 'patches-*.mpp' ! -name '*sources*' ! -name '*javadoc*' | head -n1)
+          if [ -z "$MPP" ]; then
+            echo "::error::La compilación terminó pero no se generó ningún .mpp"
+            exit 1
+          fi
+          echo "mpp=$MPP" >> "$GITHUB_OUTPUT"
+
+      - name: Guardar cambios en el repositorio
+        if: steps.det.outputs.hay == 'true'
+        env:
+          ENTREGA: ${{ steps.ent.outputs.entrega }}
+          VERSION: ${{ steps.ent.outputs.version }}
+          TITULO: ${{ steps.ent.outputs.titulo }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "entrega $ENTREGA v$VERSION: $TITULO [skip ci]"
+          git push origin "HEAD:${GITHUB_REF_NAME}" || {
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          }
+
+      - name: Publicar release
+        if: steps.det.outputs.hay == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.ent.outputs.version }}
+          TITULO: ${{ steps.ent.outputs.titulo }}
+          NOTAS: ${{ steps.ent.outputs.notas }}
+          MPP: ${{ steps.mpp.outputs.mpp }}
+        run: |
+          gh release create "v$VERSION" "$MPP" \
+            --title "v$VERSION - $TITULO" \
+            --notes-file "$NOTAS" \
+            --target "$(git rev-parse HEAD)"
+          {
+            echo "### Entrega publicada"
+            echo ""
+            echo "Release: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/v$VERSION"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Aviso si algo falló
+        if: failure()
+        run: |
+          {
+            echo "### La entrega no se completó"
+            echo ""
+            echo "Si falló antes de 'Guardar cambios', no se guardó nada en el repo. Abre el paso en rojo para ver el motivo."
+          } >> "$GITHUB_STEP_SUMMARY"
