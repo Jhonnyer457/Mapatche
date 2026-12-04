@@ -1,14 +1,14 @@
 /*
- * Ravera-Morphe: parche "Spotify branding" para Revera.
+ * Mapatche - parche "Spotify branding" para Revera (app.revera.dev / app.revera).
  *
- * Basado en revera-morphe-patches de tomi38 (GPLv3):
+ * Origen: revera-morphe-patches de tomi38 (GPLv3)
  *   https://github.com/tomi38/revera-morphe-patches
- * Modificado por Jhonnyer457 (2026): paquete renombrado y proyecto independiente.
+ * Modificado por Jhonnyer457 (2026): paquete renombrado y movido a Mapatche.
  *
- * Licencia: GNU GPLv3 (ver LICENSE y NOTICE).
+ * Licencia: GNU GPLv3 (ver LICENSE y NOTICE). Créditos completos en CREDITOS.md.
  */
 
-package io.github.jhonnyer457.raveramorphe.patches.branding
+package io.github.jhonnyer457.mapatche.patches.revera
 
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget

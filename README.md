@@ -1,27 +1,25 @@
-# Ravera-Morphe
+# Mapatche
 
-Parches de [Morphe](https://github.com/MorpheApp) para [Revera](https://github.com/caruno-git/Revera), el cliente Android de código abierto para Spotify.
+*Mapa**che** = **ma**pache + **patche** (parche).* Recopilación de parches de [Morphe](https://github.com/MorpheApp) para apps Android, con los créditos de cada autor.
 
-Proyecto independiente mantenido por [Jhonnyer457](https://github.com/Jhonnyer457).
+Mantenido por [Jhonnyer457](https://github.com/Jhonnyer457). Parches actuales: ver la tabla de abajo. Autores y orígenes: [CREDITOS.md](CREDITOS.md).
 
 ## Uso
 
 En Morphe Manager, añade este repositorio como fuente de parches:
 
 ```
-https://github.com/Jhonnyer457/Ravera-Morphe
+https://github.com/Jhonnyer457/Mapatche
 ```
 
-O descarga el último `patches-*.mpp` desde [Releases](https://github.com/Jhonnyer457/Ravera-Morphe/releases) y cárgalo manualmente.
+O descarga el último `patches-*.mpp` desde [Releases](https://github.com/Jhonnyer457/Mapatche/releases) y cárgalo manualmente.
 
-Paquetes compatibles: `app.revera.dev` (versiones de GitHub Releases) y `app.revera`.
-
-> El APK parchado se firma con otra clave: no se actualiza encima de la Revera original. Hay que desinstalarla antes (se pierden sus datos locales).
+> Una app parchada se firma con otra clave: no se actualiza encima de la original. Hay que desinstalarla antes (se pierden sus datos locales).
 
 ## Parches
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.0.0](https://github.com/Jhonnyer457/Ravera-Morphe/releases/tag/v1.0.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;2 patches total
+> **[v1.1.0](https://github.com/Jhonnyer457/Mapatche/releases/tag/v1.1.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;2 patches total
 <details open>
 <summary>📦 Revera&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
@@ -46,15 +44,16 @@ Paquetes compatibles: `app.revera.dev` (versiones de GitHub Releases) y `app.rev
 
 ## Cómo se compila (sin PC)
 
-Todo se compila en GitHub Actions. Se sube un `.zip` con un `MANIFEST.json` a la carpeta `entregas/`, el workflow lo valida, aplica los cambios, compila y publica el `.mpp` en Releases. Los detalles están en [`entregas/LEEME.md`](entregas/LEEME.md).
+Todo se compila en GitHub Actions. Se sube un `.zip` con un `MANIFEST.json` a la carpeta `entregas/`, el workflow lo valida, aplica los cambios, compila y publica el `.mpp` en Releases. Detalles en [`entregas/LEEME.md`](entregas/LEEME.md).
 
 ## Créditos
 
-- Basado en [revera-morphe-patches](https://github.com/tomi38/revera-morphe-patches) de **tomi38**, que a su vez se basa en [myspoti-morphe-patches](https://github.com/amit-0i/myspoti-morphe-patches).
-- Estructura del proyecto: [morphe-patches-template](https://github.com/MorpheApp/morphe-patches-template) del proyecto Morphe.
-- Aplicación objetivo: [Revera](https://github.com/caruno-git/Revera) de caruno-git.
+Cada parche conserva el crédito de su autor original. La tabla completa, las licencias y las reglas para añadir parches de otros proyectos están en [CREDITOS.md](CREDITOS.md). En resumen:
 
-Este proyecto no tiene relación con Spotify, Morphe ni Revera. "Spotify" y su logo son marcas de Spotify AB.
+- **Spotify branding (Revera):** de [revera-morphe-patches](https://github.com/tomi38/revera-morphe-patches) de **tomi38**.
+- **Estructura del proyecto:** [morphe-patches-template](https://github.com/MorpheApp/morphe-patches-template) del proyecto Morphe.
+
+Este proyecto no tiene relación con Spotify, Morphe ni con las apps parchadas. Los nombres y logos pertenecen a sus dueños.
 
 ## Licencia
 

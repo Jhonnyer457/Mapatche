@@ -1,12 +1,19 @@
 {
-  "ultima_entrega": 1,
-  "version": "1.0.0",
+  "ultima_entrega": 2,
+  "version": "1.1.0",
   "historial": [
     {
       "entrega": 1,
       "version": "1.0.0",
       "titulo": "Base del proyecto: parche Spotify branding para Revera",
       "zip": "entrega-001.zip",
+      "fecha": "2026-12-04"
+    },
+    {
+      "entrega": 2,
+      "version": "1.1.0",
+      "titulo": "Mapatche: recopilación de parches con créditos",
+      "zip": "entrega-002.zip",
       "fecha": "2026-12-04"
     }
   ]

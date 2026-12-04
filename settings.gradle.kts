@@ -1,4 +1,4 @@
-rootProject.name = "ravera-morphe"
+rootProject.name = "mapatche"
 
 pluginManagement {
     repositories {

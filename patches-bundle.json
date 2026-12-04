@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-04T00:25:39",
-  "description": "## v1.0.0 - Base del proyecto: parche Spotify branding para Revera\n\n### Añadido\n\n- Parche 'Spotify branding': renombra Revera a Spotify y cambia iconos\n\n### Cambiado\n\n- Proyecto independiente basado en revera-morphe-patches (tomi38)\n",
-  "download_url": "https://github.com/Jhonnyer457/Ravera-Morphe/releases/download/v1.0.0/patches-1.0.0.mpp",
+  "created_at": "2026-12-04T01:05:43",
+  "description": "## v1.1.0 - Mapatche: recopilación de parches con créditos\n\n### Añadido\n\n- CREDITOS.md: tabla de parches con autor, origen y licencia, más reglas y plantilla de encabezado para añadir parches de otros proyectos\n\n### Cambiado\n\n- El proyecto pasa a llamarse Mapatche (repo, README, settings y datos del paquete de parches)\n- El parche Spotify branding pasa a la carpeta por app (patches/revera) y su paquete Kotlin ahora es io.github.jhonnyer457.mapatche.patches.revera\n- README reescrito para una recopilación de parches\n",
+  "download_url": "https://github.com/Jhonnyer457/Mapatche/releases/download/v1.1.0/patches-1.1.0.mpp",
   "signature_download_url": "",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

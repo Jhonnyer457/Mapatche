@@ -1,13 +1,13 @@
-group = "io.github.jhonnyer457.raveramorphe"
+group = "io.github.jhonnyer457.mapatche"
 
 patches {
     about {
-        name = "Ravera Morphe"
-        description = "Parches de la comunidad para Revera: branding de Spotify (nombre e iconos)."
-        source = "https://github.com/Jhonnyer457/Ravera-Morphe"
+        name = "Mapatche"
+        description = "Mapatche: recopilación de parches Morphe con sus créditos. Por ahora: branding de Spotify para Revera."
+        source = "https://github.com/Jhonnyer457/Mapatche"
         author = "Jhonnyer457"
-        contact = "https://github.com/Jhonnyer457/Ravera-Morphe/issues"
-        website = "https://github.com/Jhonnyer457/Ravera-Morphe"
+        contact = "https://github.com/Jhonnyer457/Mapatche/issues"
+        website = "https://github.com/Jhonnyer457/Mapatche"
         license = "GPLv3"
     }
 }
